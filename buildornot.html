@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>buildornot · Replay a decision</title>
+<style>
+@font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --surface-0: #0a0c10; --surface-1: #0f1218; --surface-2: #151924;
+  --line-1: #1e2430; --line-2: #2a3243;
+  --ink-1: #eef2f8; --ink-2: #c0c8d6; --ink-3: #8a93a3; --ink-4: #788296;
+  --signal: #5fb0d6;
+  --sans: "Geist", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --page: 1240px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--surface-0); color: var(--ink-2); font: 16px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; }
+a { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--signal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+body { max-width: 1020px; padding: 0 clamp(16px, 4vw, 40px); margin: auto; }
+nav, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; padding: 18px 0; }
+nav { border-bottom: 1px solid var(--line-2); }
+header { padding: clamp(24px, 5vw, 48px) 0 28px; }
+h1, h2 { font-weight: 600; line-height: 1.14; letter-spacing: -.03em; color: var(--ink-1); }
+h1 { font-size: clamp(32px, 5vw, 48px); margin: 10px 0 14px; }
+h2 { font-size: 32px; }
+h2 span { color: var(--ink-2); font-size: 17px; font-weight: 400; letter-spacing: normal; }
+header p { max-width: 65ch; }
+small, code, pre, .scale { font: 13px/1.55 var(--mono); }
+small { color: var(--signal); text-transform: uppercase; letter-spacing: .07em; }
+fieldset { border: 0; min-width: 0; }
+legend { font-size: 18px; color: var(--ink-1); font-weight: 550; margin-bottom: 12px; }
+input { margin: 0 5px 0 14px; accent-color: var(--signal); cursor: pointer; }
+label { display: inline-block; padding: 12px 14px 12px 0; cursor: pointer; }
+input:checked + label { color: var(--signal); }
+input:focus-visible + label { text-decoration: underline; text-underline-offset: 4px; }
+.result { display: none; border-block: 1px solid var(--line-2); margin: 10px 0 18px; }
+#high:checked ~ .high, #low:checked ~ .low { display: block; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; }
+.plot, .why { padding: 24px; min-width: 0; }
+.plot { background: var(--surface-1); }
+.track { height: 6px; margin: 28px 0 12px; background: var(--line-2); position: relative; }
+.track::before, .track::after { position: absolute; content: ""; }
+.track::before { height: 22px; top: -8px; width: 2px; left: 50%; background: var(--ink-2); }
+.track::after { border-radius: 50%; width: 14px; height: 14px; top: -4px; left: calc(var(--point) - 7px); background: var(--signal); }
+.scale { display: flex; justify-content: space-between; }
+.why p { margin-top: 8px; }
+details { border-top: 1px solid var(--line-2); }
+summary { color: var(--signal); padding: 14px 0; cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-bottom: 18px; }
+aside { max-width: 78ch; font-size: 15px; }
+footer { padding: 28px 0 42px; }
+@media (max-width: 700px) {
+  .compare { display: block; }
+  .plot { padding: 18px 14px; }
+  .why { padding: 18px 0; }
+  label { width: calc(100% - 44px); }
+  .scale { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Project links">
+  <a href="index.html#code">← Public code</a>
+  <a href="https://github.com/blakestone-x/buildornot/blob/11db978a100827f2d0261032a457186c5e5eb0a0/buildornot.py">Scoring rules on GitHub ↗</a>
+</nav>
+<main>
+  <header>
+    <small>buildornot · Offline replay</small>
+    <h1>Would you build a newsletter link checker?</h1>
+    <p>Volunteer editors want to catch broken links before they publish each week. Imagine a similar tool with 30 stars on GitHub. Compare two recorded verdicts for this fictional project.</p>
+  </header>
+  <fieldset>
+    <legend>How likely is it that the tool does the same job?</legend>
+    <input type="radio" name="overlap" id="high" aria-describedby="high-verdict" checked>
+    <label for="high">Very likely · 0.9</label>
+    <input type="radio" name="overlap" id="low" aria-describedby="low-verdict">
+    <label for="low">Less likely · 0.4</label>
+    <section class="result high" aria-label="Recorded verdict">
+      <div class="compare" id="high-verdict">
+        <div class="plot">
+          <h2>MAYBE · 0.57 <span>(leans build)</span></h2>
+          <div class="track" style="--point: 35%" aria-hidden="true"></div>
+          <div class="scale" aria-hidden="true"><span>0.50</span><span>BUILD ≥ 0.60</span><span>0.70</span></div>
+        </div>
+        <div class="why">
+          <small>Overlap penalty · −0.08</small>
+          <p>The alternative clears both cutoffs. The 0.08 penalty takes the score from 0.65 to 0.57, below the 0.60 needed for BUILD.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Read the recorded CLI output</summary>
+        <pre>Offline replay (current rules, recorded search: complete)
+MAYBE (leans build)  score 0.57
+Flag broken links before volunteer editors publish a weekly newsletter.
+  For: Pain (4/5): A significant cost: hours lost, money lost or work redone
+  For: Feasibility (4/5): Fits that budget using known techniques
+  For: Frequency (4/5): Weekly
+  Against: Already exists: example/link-check (30 stars)</pre>
+      </details>
+    </section>
+    <section class="result low" aria-label="Recorded verdict">
+      <div class="compare" id="low-verdict">
+        <div class="plot">
+          <h2>BUILD · 0.65 <span>(close call)</span></h2>
+          <div class="track" style="--point: 75%" aria-hidden="true"></div>
+          <div class="scale" aria-hidden="true"><span>0.50</span><span>BUILD ≥ 0.60</span><span>0.70</span></div>
+        </div>
+        <div class="why">
+          <small>Overlap penalty · 0.00</small>
+          <p>The same tool falls below the overlap cutoff. Without the penalty, the score clears 0.60. The strongest objection is still that other tools cover most needs.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Read the recorded CLI output</summary>
+        <pre>Offline replay (current rules, recorded search: complete)
+BUILD (close call)  score 0.65
+Flag broken links before volunteer editors publish a weekly newsletter.
+  For: Pain (4/5): A significant cost: hours lost, money lost or work redone
+  For: Feasibility (4/5): Fits that budget using known techniques
+  For: Frequency (4/5): Weekly
+  Against: Already solved (4/5): Tools exist that meet most stated requirements</pre>
+      </details>
+    </section>
+  </fieldset>
+  <aside>In this synthetic example, a GitHub project needs at least 25 stars and 0.75 overlap to trigger the penalty. Only <code>overlap_0.noul</code> changes between runs. These scores come from hand-set rules, not measured odds of success. No live search or model runs here.</aside>
+</main>
+<footer>
+  <a href="https://github.com/blakestone-x/buildornot/blob/11db978a100827f2d0261032a457186c5e5eb0a0/examples/replay.json">Synthetic input ↗</a>
+  <a href="https://github.com/blakestone-x/buildornot/blob/11db978a100827f2d0261032a457186c5e5eb0a0/README.md">Replay locally · 11db978 ↗</a>
+</footer>
+</body>
+</html>
