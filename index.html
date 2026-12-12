@@ -105,6 +105,15 @@ h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.025e
 .notes dt { color: var(--ink-4); }
 .notes dd { color: var(--ink-2); }
 
+/* Public repositories: one native link per row, no script required. */
+.repos { list-style: none; border-bottom: 1px solid var(--line-2); }
+.repos a { display: grid; grid-template-columns: 180px 1fr auto; align-items: baseline; gap: var(--s3);
+  padding: var(--s3) 0; border-top: 1px solid var(--line-2); text-decoration: none; }
+.repos strong { font-size: 18px; font-weight: 500; }
+.repos .summary { color: var(--ink-2); }
+.repos .label { color: var(--ink-3); }
+.repos a:hover strong, .repos a:focus-visible strong { color: var(--signal); text-decoration: underline; text-underline-offset: 4px; }
+
 footer { border-top: 1px solid var(--line-1); margin-top: var(--s8); }
 footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); padding-top: var(--s3); padding-bottom: var(--s6); font-size: 14px; color: var(--ink-4); flex-wrap: wrap; }
 
@@ -119,6 +128,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
   .viewer { margin: 0 calc(var(--s2) * -1); border-left: 0; border-right: 0; }
   .viewer button { padding: 0 var(--s2); }
 }
+@media (max-width: 680px) {
+  .bar nav { gap: var(--s2); }
+  .repos a { grid-template-columns: 1fr auto; gap: var(--s1); }
+  .repos .summary { grid-column: 1 / -1; grid-row: 2; font-size: 15px; }
+}
 @media (prefers-reduced-motion: reduce) { .viewer img, .previews img { transition: none; } }
 </style>
 </head>
@@ -129,6 +143,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
     <span class="name">Blake Stone</span>
     <nav aria-label="Links">
       <a href="#work">Work</a>
+      <a href="#code">Code</a>
       <a href="https://github.com/blakestone-x">GitHub</a>
     </nav>
   </div>
@@ -403,6 +418,45 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
       </div>
     </div>
   </article>
+
+  <section class="piece" id="code" aria-labelledby="code-title">
+    <header>
+      <h2 id="code-title">Public code</h2>
+      <a href="#work">Back to work ↑</a>
+    </header>
+    <ul class="repos">
+      <li><a href="https://github.com/blakestone-x/prebrief">
+        <strong>Prebrief</strong>
+        <span class="summary">Give a new agent the project plan and decisions, then send updates as the work changes.</span>
+        <span class="label">GitHub <span aria-hidden="true">↗</span></span>
+      </a></li>
+      <li><a href="https://github.com/blakestone-x/engram">
+        <strong>Engram</strong>
+        <span class="summary">Keep an agent’s notes between sessions in local Markdown files you can read and edit.</span>
+        <span class="label">GitHub <span aria-hidden="true">↗</span></span>
+      </a></li>
+      <li><a href="https://github.com/blakestone-x/lane-manager">
+        <strong>Lane Manager</strong>
+        <span class="summary">Run independent Claude Code sessions side by side in one terminal.</span>
+        <span class="label">GitHub <span aria-hidden="true">↗</span></span>
+      </a></li>
+      <li><a href="https://github.com/blakestone-x/quill">
+        <strong>Quill</strong>
+        <span class="summary">Work on several notes at once in a Windows notepad that calculates as you type.</span>
+        <span class="label">GitHub <span aria-hidden="true">↗</span></span>
+      </a></li>
+      <li><a href="https://github.com/blakestone-x/aurora">
+        <strong>Aurora</strong>
+        <span class="summary">Send one wave of light across a PC case by mapping each LED to its position in 3D.</span>
+        <span class="label">GitHub <span aria-hidden="true">↗</span></span>
+      </a></li>
+      <li><a href="https://github.com/blakestone-x/buildornot">
+        <strong>buildornot</strong>
+        <span class="summary">Check what already exists and weigh the case for building a side project.</span>
+        <span class="label">GitHub <span aria-hidden="true">↗</span></span>
+      </a></li>
+    </ul>
+  </section>
 
 </main>
 
