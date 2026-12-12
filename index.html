@@ -114,6 +114,9 @@ h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.025e
 .repos .label { color: var(--ink-3); }
 .repos a:hover strong, .repos a:focus-visible strong { color: var(--signal); text-decoration: underline; text-underline-offset: 4px; }
 
+.repos .walkthrough { display: inline-block; margin: -12px 0 8px 204px; padding: 12px 0; border: 0;
+  font-size: 15px; color: var(--signal); text-decoration: underline; }
+
 footer { border-top: 1px solid var(--line-1); margin-top: var(--s8); }
 footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); padding-top: var(--s3); padding-bottom: var(--s6); font-size: 14px; color: var(--ink-4); flex-wrap: wrap; }
 
@@ -131,6 +134,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
 @media (max-width: 680px) {
   .bar nav { gap: var(--s2); }
   .repos a { grid-template-columns: 1fr auto; gap: var(--s1); }
+  .repos .walkthrough { margin-left: 0; }
   .repos .summary { grid-column: 1 / -1; grid-row: 2; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .viewer img, .previews img { transition: none; } }
@@ -429,7 +433,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
         <strong>Prebrief</strong>
         <span class="summary">Give a new agent the project plan and decisions, then send updates as the work changes.</span>
         <span class="label">GitHub <span aria-hidden="true">↗</span></span>
-      </a></li>
+      </a>
+        <a class="walkthrough" href="prebrief.html">See Prebrief in four steps <span aria-hidden="true">→</span></a>
+      </li>
       <li><a href="https://github.com/blakestone-x/engram">
         <strong>Engram</strong>
         <span class="summary">Keep an agent’s notes between sessions in local Markdown files you can read and edit.</span>
