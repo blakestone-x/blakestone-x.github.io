@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Engram · Memory ranking</title>
+<style>
+@font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --surface-0: #0a0c10; --surface-1: #0f1218; --surface-2: #151924;
+  --line-1: #1e2430; --line-2: #2a3243;
+  --ink-1: #eef2f8; --ink-2: #c0c8d6; --ink-3: #8a93a3; --ink-4: #788296;
+  --signal: #5fb0d6;
+  --sans: "Geist", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --page: 1240px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--surface-0); color: var(--ink-2); font: 16px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; }
+a { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--signal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+body { max-width: 1020px; padding: 0 clamp(16px, 4vw, 40px); margin: auto; }
+nav, footer, .head, .actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+nav, footer { font-size: 14px; padding: 18px 0; }
+nav { border-bottom: 1px solid var(--line-2); }
+header { padding: clamp(24px, 5vw, 48px) 0 28px; }
+h1, h2 { color: var(--ink-1); font-weight: 600; line-height: 1.14; letter-spacing: -.03em; }
+h1 { font-size: clamp(32px, 5vw, 48px); margin: 10px 0 14px; }
+h2 { font-size: 23px; }
+header p { max-width: 65ch; }
+.label, code, pre, .rank, .score { font: 13px/1.55 var(--mono); }
+.label { color: var(--signal); text-transform: uppercase; letter-spacing: .07em; }
+.demo { display: grid; grid-template-columns: 1.1fr 1fr; border-block: 1px solid var(--line-2); }
+section { min-width: 0; padding: 24px 24px 24px 0; }
+article { min-width: 0; background: var(--surface-1); padding: 24px; }
+button, summary { cursor: pointer; }
+button { color: var(--ink-2); font: 500 14px var(--sans); background: none; border: 0; }
+.modes { display: flex; border: 1px solid var(--line-2); }
+.modes button { padding: 0 14px; min-height: 42px; }
+.modes [aria-pressed="true"] { background: var(--surface-2); color: var(--signal); }
+button:hover, summary:hover { color: var(--ink-1); }
+#rows { margin: 18px 0; display: grid; gap: 6px; }
+.row { width: 100%; text-align: left; display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: 9px 12px; padding: 12px; border-left: 2px solid transparent; }
+.row[aria-pressed="true"] { border-color: var(--signal); color: var(--ink-1); background: var(--surface-2); }
+.rank { color: var(--ink-3); }
+.score { color: var(--ink-1); }
+.track { grid-column: 2 / -1; height: 4px; background: var(--line-2); }
+.bar { display: block; height: 100%; background: var(--ink-3); }
+[aria-pressed="true"] .bar { background: var(--signal); }
+#message, footer, .actions { font-size: 14px; }
+#message { min-height: 3.1em; }
+article h2 { margin: 12px 0; }
+.actions { margin: 20px 0; }
+#change { padding: 12px 16px; color: var(--surface-0); background: var(--signal); min-height: 44px; }
+#change:hover { background: var(--ink-1); }
+summary { color: var(--signal); padding: 12px 0; border-top: 1px solid var(--line-2); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); }
+footer { color: var(--ink-3); padding-bottom: 40px; }
+@media (max-width: 760px) {
+  .demo { display: block; }
+  section { padding: 16px 0; }
+  article { padding: 18px 14px; }
+  .row { padding: 9px; gap: 6px 9px; }
+  #rows { margin: 12px 0; }
+  #message { min-height: 0; }
+  .modes button { padding: 0 10px; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Project links">
+  <a href="index.html#code">← Public code</a>
+  <a href="https://github.com/blakestone-x/engram">Engram on GitHub ↗</a>
+</nav>
+<main>
+  <header>
+    <p class="label">Engram · Recorded CLI demo</p>
+    <h1>Which note comes back first?</h1>
+    <p>Three notes mention the same poster. Pick one to read, then reinforce it to see how Engram ranks it next time. These are recorded results from a fictional print job, not a live vault.</p>
+  </header>
+  <div class="demo">
+    <section aria-label="Ranked notes">
+      <div class="head">
+        <code>Query: “poster”</code>
+        <div class="modes" role="group" aria-label="Rank by">
+          <button id="search">Search</button>
+          <button id="recall">Recall</button>
+        </div>
+      </div>
+      <div id="rows"></div>
+      <p id="message" role="status"></p>
+    </section>
+    <article aria-label="Selected memory">
+      <div aria-live="polite">
+        <p id="tier" class="label"></p>
+        <h2 id="title"></h2>
+        <p id="body"></p>
+      </div>
+      <div class="actions">
+        <button id="change">Reinforce note</button>
+        <code id="strength"></code>
+      </div>
+      <details>
+        <summary><code id="command"></code></summary>
+        <pre id="markdown"></pre>
+      </details>
+    </article>
+  </div>
+  <noscript>Enable JavaScript to compare the recorded notes.</noscript>
+</main>
+<footer>
+  <span>Scores rounded to three decimals. Recall date: 12 Dec 2026.</span>
+  <a href="https://github.com/blakestone-x/engram/blob/0f60e963f78a2d3f412a3901a4d59de3a24546da/packages/core/src/recall.ts">Ranking code · 0f60e96 ↗</a>
+</footer>
+<script>
+// Captured with search poster --json, recall poster --as-of 2026-12-12 --json,
+// and show <id>. Each single reinforcement used a separate copy of the same
+// starting vault. Only strength changed in show; search scores never changed.
+const notes = [
+  {
+    "id": "3974823ade5d",
+    "title": "Poster proof",
+    "score": 0.2879577529046647,
+    "boosted": 0.3167535281951312,
+    "markdown": "---\nid: 3974823ade5d\ntitle: Poster proof\ntier: episodic\ntype: note\nstatus: active\nconfidence: medium\nimportance: 5\nstrength: 0\ncreated: 2026-12-12\nlast_reviewed: 2026-12-12\nlast_reinforced: 2026-12-12\ntags: []\nlinks: []\nsummary: \"\"\n---\n\nThe first proof came out too dark. The fine blue lines disappeared along the bottom edge.\n"
+  },
+  {
+    "id": "35284e871d2c",
+    "title": "Poster print settings",
+    "score": 0.2701152759604858,
+    "boosted": 0.29712680355653437,
+    "markdown": "---\nid: 35284e871d2c\ntitle: Poster print settings\ntier: procedural\ntype: note\nstatus: active\nconfidence: medium\nimportance: 5\nstrength: 0\ncreated: 2026-12-12\nlast_reviewed: 2026-12-12\nlast_reinforced: 2026-12-12\ntags: []\nlinks: []\nsummary: \"\"\n---\n\nPrint on matte stock. Set the press to 300 dpi and leave 3 mm of bleed on each side.\n"
+  },
+  {
+    "id": "cd170c43a2f3",
+    "title": "Poster pickup Friday afternoon",
+    "score": 0.2543549032950442,
+    "boosted": 0.2797903936245486,
+    "markdown": "---\nid: cd170c43a2f3\ntitle: Poster pickup Friday afternoon\ntier: working\ntype: note\nstatus: active\nconfidence: medium\nimportance: 5\nstrength: 0\ncreated: 2026-12-12\nlast_reviewed: 2026-12-12\nlast_reinforced: 2026-12-12\ntags: []\nlinks: []\nsummary: \"\"\n---\n\nCollect the finished run at the north counter after 4 pm. Bring the blue claim ticket.\n"
+  }
+];
+const el = id => document.getElementById(id);
+let selected = notes[1];
+let reinforced = null;
+let mode = 'recall';
+const score = note => mode === 'recall' && note === reinforced ? note.boosted : note.score;
+
+const rows = notes.map(note => {
+  const row = document.createElement('button');
+  row.className = 'row';
+  row.innerHTML = '<span class="rank"></span><span class="name"></span><span class="score"></span><span class="track"><span class="bar"></span></span>';
+  row.querySelector('.name').textContent = note.title;
+  row.onclick = () => { selected = note; render(); };
+  el('rows').append(row);
+  return row;
+});
+
+function render() {
+  for (const name of ['search', 'recall']) el(name).setAttribute('aria-pressed', String(mode === name));
+  const ranked = [...notes].sort((a, b) => score(b) - score(a));
+  ranked.forEach((note, index) => {
+    const row = rows[notes.indexOf(note)];
+    row.setAttribute('aria-pressed', String(note === selected));
+    row.querySelector('.rank').textContent = '0' + (index + 1);
+    row.querySelector('.score').textContent = score(note).toFixed(3);
+    row.querySelector('.bar').style.width = (100 * score(note) / 0.32) + '%';
+    // Reorder only when the ranking changes, not on a note click.
+    if (el('rows').children[index] !== row) el('rows').insertBefore(row, el('rows').children[index]);
+  });
+  const marked = selected === reinforced;
+  const text = marked ? selected.markdown.replace('strength: 0', 'strength: 1') : selected.markdown;
+  el('tier').textContent = text.match(/^tier: (.+)$/m)[1] + ' memory';
+  el('title').textContent = selected.title;
+  el('body').textContent = text.split('\n---\n')[1].trim();
+  el('strength').textContent = 'Strength: ' + (marked ? 1 : 0);
+  el('command').textContent = 'engram show ' + selected.id;
+  el('markdown').textContent = text;
+  el('change').textContent = reinforced ? 'Reset demo' : 'Reinforce note';
+
+  let message = 'Search ranks text matches. Recall also weighs retention and reinforcement. Reading a note leaves its score alone.';
+  if (mode === 'search') {
+    message = 'Search only looks at the text match. Reinforcement doesn’t change these scores.';
+  } else if (reinforced) {
+    const before = notes.indexOf(reinforced) + 1;
+    const after = ranked.indexOf(reinforced) + 1;
+    const shift = before === after ? 'stayed at #1' : 'moved from #' + before + ' to #' + after;
+    message = '“' + reinforced.title + '” ' + shift + '. One reinforcement raised its recall score from ' +
+      reinforced.score.toFixed(3) + ' to ' + reinforced.boosted.toFixed(3) + '.';
+  }
+  el('message').textContent = message;
+}
+
+for (const name of ['search', 'recall']) el(name).onclick = () => { mode = name; render(); };
+el('change').onclick = () => {
+  reinforced = reinforced ? null : selected;
+  mode = 'recall';
+  render();
+};
+render();
+</script>
+</body>
+</html>
