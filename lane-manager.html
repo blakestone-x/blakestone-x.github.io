@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lane Manager · Before you restore</title>
+<style>
+@font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --surface-0: #0a0c10; --surface-1: #0f1218; --surface-2: #151924;
+  --line-1: #1e2430; --line-2: #2a3243;
+  --ink-1: #eef2f8; --ink-2: #c0c8d6; --ink-3: #8a93a3; --ink-4: #788296;
+  --signal: #5fb0d6;
+  --sans: "Geist", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --page: 1240px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--surface-0); color: var(--ink-2); font: 16px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; }
+a { color: var(--ink-1); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--signal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+body { max-width: 1020px; padding: 0 clamp(16px, 4vw, 40px); margin: auto; }
+nav, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; padding: 18px 0; }
+nav { border-bottom: 1px solid var(--line-2); }
+header { padding: clamp(24px, 5vw, 48px) 0 28px; }
+h1, h2 { font-weight: 600; line-height: 1.14; letter-spacing: -.03em; color: var(--ink-1); }
+h1 { font-size: clamp(32px, 5vw, 48px); margin: 10px 0 14px; }
+h2 { font-size: 23px; }
+header p { max-width: 65ch; }
+small, code, pre, .scale { font: 13px/1.55 var(--mono); }
+small { color: var(--signal); text-transform: uppercase; letter-spacing: .07em; }
+fieldset { border: 0; min-width: 0; }
+legend { font-size: 18px; color: var(--ink-1); font-weight: 550; margin-bottom: 12px; }
+input { margin: 0 5px 0 14px; accent-color: var(--signal); cursor: pointer; }
+label { display: inline-block; padding: 12px 14px 12px 0; cursor: pointer; }
+input:checked + label { color: var(--signal); }
+input:focus-visible + label { text-decoration: underline; text-underline-offset: 4px; }
+
+.inventory { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line-2); margin: 16px 0 12px; }
+article, .check { background: var(--surface-1); padding: 18px 22px; }
+article h3 { display: flex; align-items: center; gap: 12px; color: var(--ink-1); font: 600 20px var(--mono); }
+article p { padding-top: 6px; }
+article small { font-size: 12px; font-weight: 500; }
+.note { font-size: 15px; margin-bottom: 14px; }
+details { border-top: 1px solid var(--line-2); }
+summary { color: var(--signal); padding: 12px 0; cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-bottom: 14px; color: var(--ink-1); }
+fieldset { margin-top: 20px; }
+legend { margin: 0; }
+.check { display: none; margin: 6px 0 14px; border-left: 3px solid var(--accent); }
+#old:checked ~ .old, #fixed:checked ~ .fixed { display: block; }
+.old { --accent: #efb678; }
+.fixed { --accent: #71cfae; }
+.check small { color: var(--accent); }
+.check pre { margin: 10px 0; padding: 0; }
+footer { padding: 24px 0 40px; }
+@media (max-width: 650px) {
+  .inventory { grid-template-columns: 1fr; }
+  article, .check { padding: 14px; }
+  label { width: calc(100% - 44px); }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Project links">
+  <a href="index.html#code">← Public code</a>
+  <a href="https://github.com/blakestone-x/lane-manager/blob/f7ace849924e9ef600dccbdaf50dfb4b1ff2053e/src/index.ts">CLI source ↗</a>
+</nav>
+<main>
+  <header>
+    <small>Lane Manager · Offline replay</small>
+    <h1>What will restart?</h1>
+    <p>Three save files, two lanes and a folder that moved. Inspect the restore plan, then check the template for your next lane. These are recorded CLI results from a synthetic workspace. No agents run here.</p>
+  </header>
+  <section aria-labelledby="inventory">
+    <h2 id="inventory">01 · Inspect the saved lanes</h2>
+    <div class="inventory">
+      <article>
+        <h3>api <small>Resume</small></h3>
+        <p>3,400 input · 850 output · $0.0240</p>
+        <p>One completed turn is enough to try the saved session ID. A copy of the same save counts only once.</p>
+      </article>
+      <article>
+        <h3>docs <small>Fresh</small></h3>
+        <p>0 input · 0 output · $0.0000</p>
+        <p>No completed turn yet. This lane starts a new session. Its cache counters are unknown, not zero.</p>
+      </article>
+    </div>
+    <p class="note">Saved counts aren’t live billing. The restore plan doesn’t verify that a session still exists.</p>
+    <details>
+      <summary><code>lm --list --usage</code> · Saved counters</summary>
+      <pre>Saved counters (not live billing; ? = unknown)
+api                      /tmp/lane-demo/api
+  in=3400 out=850 cacheR=1200 cacheW=300 cost=$0.0240
+docs                     /tmp/lane-demo/docs
+  in=0 out=0 cacheR=? cacheW=? cost=$0.0000
+Skipped 1 unreadable, invalid or duplicate lane file(s).</pre>
+    </details>
+    <details>
+      <summary><code>lm --list --json</code> · Restore plan</summary>
+      <pre>{"lanes":[{"name":"api","cwd":"/tmp/lane-demo/api","lastActivity":null,"restore":"resume"},{"name":"docs","cwd":"/tmp/lane-demo/docs","lastActivity":null,"restore":"fresh"}],"skipped":1}</pre>
+    </details>
+  </section>
+  <fieldset>
+    <legend>02 · Which folder does the docs template use?</legend>
+    <input type="radio" id="old" name="folder" aria-describedby="missing" checked>
+    <label for="old">Original · <code>docs-old/</code></label>
+    <input type="radio" id="fixed" name="folder" aria-describedby="found">
+    <label for="fixed">Updated · <code>docs/</code></label>
+    <div class="check old" id="missing">
+      <small>Exit 1 · Missing folder</small>
+      <pre>$ lm --check-template docs</pre>
+      <pre>Template directory does not exist: /tmp/lane-demo/docs-old</pre>
+      <p>The template still points to the old folder. Change its <code>cwd</code> in <code>templates.json</code> and check again.</p>
+    </div>
+    <div class="check fixed" id="found">
+      <small>Exit 0 · Directory found</small>
+      <pre>$ lm --check-template docs</pre>
+      <pre>Directory: /tmp/lane-demo/docs
+System prompt: yes</pre>
+      <p>The updated path resolves. The check confirms a system prompt is present without printing it.</p>
+    </div>
+  </fieldset>
+  <p class="note">Changing a template affects new lanes. It doesn’t rewrite the saved lanes above.</p>
+</main>
+<footer>
+  <a href="https://github.com/blakestone-x/lane-manager/blob/f7ace849924e9ef600dccbdaf50dfb4b1ff2053e/README.md">Run locally · f7ace84 ↗</a>
+  <a href="https://github.com/blakestone-x/lane-manager/blob/f7ace849924e9ef600dccbdaf50dfb4b1ff2053e/src/templates.ts">Template checks ↗</a>
+</footer>
+</body>
+</html>
