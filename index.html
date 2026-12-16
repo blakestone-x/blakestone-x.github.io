@@ -105,7 +105,8 @@ h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.025e
 .notes dt { color: var(--ink-4); }
 .notes dd { color: var(--ink-2); }
 
-/* Public repositories: one native link per row, no script required. */
+/* Demo return links focus their own repository without changing the tab order. */
+.repos a[id] { scroll-margin-top: var(--s4); }
 .repos { list-style: none; border-bottom: 1px solid var(--line-2); }
 .repos a { display: grid; grid-template-columns: 180px 1fr auto; align-items: baseline; gap: var(--s3);
   padding: var(--s3) 0; border-top: 1px solid var(--line-2); text-decoration: none; }
@@ -429,21 +430,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
       <a href="#work">Back to work ↑</a>
     </header>
     <ul class="repos">
-      <li><a href="https://github.com/blakestone-x/prebrief">
+      <li><a id="code-prebrief" href="https://github.com/blakestone-x/prebrief">
         <strong>Prebrief</strong>
         <span class="summary">Give a new agent the project plan and decisions, then send updates as the work changes.</span>
         <span class="label">GitHub <span aria-hidden="true">↗</span></span>
       </a>
         <a class="walkthrough" href="prebrief.html">See Prebrief in four steps <span aria-hidden="true">→</span></a>
       </li>
-      <li><a href="https://github.com/blakestone-x/engram">
+      <li><a id="code-engram" href="https://github.com/blakestone-x/engram">
         <strong>Engram</strong>
         <span class="summary">Keep an agent’s notes between sessions in local Markdown files you can read and edit.</span>
         <span class="label">GitHub <span aria-hidden="true">↗</span></span>
       </a>
         <a class="walkthrough" href="engram.html">Try the Engram ranking demo <span aria-hidden="true">→</span></a>
       </li>
-      <li><a href="https://github.com/blakestone-x/lane-manager">
+      <li><a id="code-lane-manager" href="https://github.com/blakestone-x/lane-manager">
         <strong>Lane Manager</strong>
         <span class="summary">Run independent Claude Code sessions side by side in one terminal.</span>
         <span class="label">GitHub <span aria-hidden="true">↗</span></span>
@@ -460,7 +461,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
         <span class="summary">Send one wave of light across a PC case by mapping each LED to its position in 3D.</span>
         <span class="label">GitHub <span aria-hidden="true">↗</span></span>
       </a></li>
-      <li><a href="https://github.com/blakestone-x/buildornot">
+      <li><a id="code-buildornot" href="https://github.com/blakestone-x/buildornot">
         <strong>buildornot</strong>
         <span class="summary">Check what already exists and weigh the case for building a side project.</span>
         <span class="label">GitHub <span aria-hidden="true">↗</span></span>
