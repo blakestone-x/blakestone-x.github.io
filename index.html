@@ -438,16 +438,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
     <ul class="repos">
       <li><a id="code-jev" href="https://github.com/blakestone-x/jev-mcp">
         <strong>Jev</strong>
-        <span class="summary">Same edit count, different mistake. See how two vocabularies change the same saved speech candidates.</span>
+        <span class="summary">Review saved speech candidates. See what changed between decoder runs even when the total error count stays the same.</span>
         <span class="label">GitHub <span aria-hidden="true">↗</span></span>
       </a>
         <div class="repo-demo">
           <div class="repo-demo-links">
-            <a class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/24f497397fb47ca6373e2ad89efb8267bc4ff7ee/examples/glossary/counterfactual.html" aria-describedby="jev-demo-steps">Get the offline demo <span aria-hidden="true">↗</span></a>
-            <a class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/24f497397fb47ca6373e2ad89efb8267bc4ff7ee/examples/glossary/counterfactual.md#check-what-an-equal-edit-count-can-hide">Reproduce with Python <span aria-hidden="true">↗</span></a>
+            <a id="jev-rerun-view" class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/9b2faaaad4df6e3978bc8f2fade52fcf5ba052e0/examples/paired/evidence.html" aria-describedby="jev-demo-steps">Get the offline rerun demo <span aria-hidden="true">↗</span></a>
+            <a id="jev-rerun-python" class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/9b2faaaad4df6e3978bc8f2fade52fcf5ba052e0/RECIPES.md#reproduce-the-fictional-single-decoder-rerun">Reproduce with Python <span aria-hidden="true">↗</span></a>
+            <a id="jev-glossary-view" class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/24f497397fb47ca6373e2ad89efb8267bc4ff7ee/examples/glossary/counterfactual.html">Try the vocabulary demo <span aria-hidden="true">↗</span></a>
           </div>
-          <p id="jev-demo-steps">On GitHub, choose <strong>Download raw file</strong>. Open the saved HTML, select
-            <strong>Load fictional phrase audit</strong>, then expand <strong>case-05</strong>. No audio, model, or API key.</p>
+          <p id="jev-demo-steps">Choose <strong>Download raw file</strong> on GitHub. Open the saved HTML, then select
+            <strong>Try fictional rerun</strong> and expand <strong>bell-01</strong> and <strong>wind-03</strong>. No audio, model, or API key.</p>
         </div>
       </li>
       <li><a id="code-prebrief" href="https://github.com/blakestone-x/prebrief">
