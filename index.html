@@ -118,6 +118,12 @@ h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.025e
 .repos .walkthrough { display: inline-block; margin: -12px 0 8px 204px; padding: 12px 0; border: 0;
   font-size: 15px; color: var(--signal); text-decoration: underline; }
 
+.repo-demo { margin: -10px 0 var(--s3) 204px; }
+.repo-demo-links { display: flex; align-items: center; gap: 0 var(--s3); flex-wrap: wrap; }
+.repos .repo-demo .walkthrough { margin: 0; padding: 12px 0; }
+.repo-demo p { color: var(--ink-2); font-size: 14px; max-width: 64ch; }
+.repos .repo-demo p strong { font-size: inherit; font-weight: 650; }
+
 footer { border-top: 1px solid var(--line-1); margin-top: var(--s8); }
 footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); padding-top: var(--s3); padding-bottom: var(--s6); font-size: 14px; color: var(--ink-4); flex-wrap: wrap; }
 
@@ -135,7 +141,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
 @media (max-width: 680px) {
   .bar nav { gap: var(--s2); }
   .repos a { grid-template-columns: 1fr auto; gap: var(--s1); }
-  .repos .walkthrough { margin-left: 0; }
+  .repos .walkthrough, .repo-demo { margin-left: 0; }
   .repos .summary { grid-column: 1 / -1; grid-row: 2; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .viewer img, .previews img { transition: none; } }
@@ -430,6 +436,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
       <a href="#work">Back to work ↑</a>
     </header>
     <ul class="repos">
+      <li><a id="code-jev" href="https://github.com/blakestone-x/jev-mcp">
+        <strong>Jev</strong>
+        <span class="summary">Same edit count, different mistake. See how two vocabularies change the same saved speech candidates.</span>
+        <span class="label">GitHub <span aria-hidden="true">↗</span></span>
+      </a>
+        <div class="repo-demo">
+          <div class="repo-demo-links">
+            <a class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/24f497397fb47ca6373e2ad89efb8267bc4ff7ee/examples/glossary/counterfactual.html" aria-describedby="jev-demo-steps">Get the offline demo <span aria-hidden="true">↗</span></a>
+            <a class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/24f497397fb47ca6373e2ad89efb8267bc4ff7ee/examples/glossary/counterfactual.md#check-what-an-equal-edit-count-can-hide">Reproduce with Python <span aria-hidden="true">↗</span></a>
+          </div>
+          <p id="jev-demo-steps">On GitHub, choose <strong>Download raw file</strong>. Open the saved HTML, select
+            <strong>Load fictional phrase audit</strong>, then expand <strong>case-05</strong>. No audio, model, or API key.</p>
+        </div>
+      </li>
       <li><a id="code-prebrief" href="https://github.com/blakestone-x/prebrief">
         <strong>Prebrief</strong>
         <span class="summary">Give a new agent the project plan and decisions, then send updates as the work changes.</span>
