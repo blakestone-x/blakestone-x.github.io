@@ -123,6 +123,11 @@ h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.025e
 .repos .repo-demo .walkthrough { margin: 0; padding: 12px 0; }
 .repo-demo p { color: var(--ink-2); font-size: 14px; max-width: 64ch; }
 .repos .repo-demo p strong { font-size: inherit; font-weight: 650; }
+.transfer-demo { margin-top: var(--s2); border-top: 1px solid var(--line-1); }
+.transfer-demo summary { padding: 12px 0; cursor: pointer; font-weight: 500; color: var(--ink-1); }
+.transfer-demo summary::marker { color: var(--signal); }
+.transfer-demo summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.transfer-demo p + p { margin-top: var(--s1); }
 
 footer { border-top: 1px solid var(--line-1); margin-top: var(--s8); }
 footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); padding-top: var(--s3); padding-bottom: var(--s6); font-size: 14px; color: var(--ink-4); flex-wrap: wrap; }
@@ -449,6 +454,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--s3); pa
           </div>
           <p id="jev-demo-steps">Choose <strong>Download raw file</strong> on GitHub. Open the saved HTML, then select
             <strong>Try fictional rerun</strong> and expand <strong>bell-01</strong> and <strong>wind-03</strong>. No audio, model, or API key.</p>
+          <details class="transfer-demo">
+            <summary>Same last line, different evidence after a call transfer</summary>
+            <p>Both fictional transcripts end with “Where can I get a gallery map?”</p>
+            <p><strong>Trace A.</strong> The question comes from the gallery desk. The map request counts.</p>
+            <p><strong>Trace B.</strong> The map question arrives late from the front desk. The visitor at the gallery desk asked when the paper workshop starts.</p>
+            <div class="repo-demo-links">
+              <a id="jev-transfer-view" class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/8287d2e700287c174993d4009651e323ce591a31/examples/transfer-continuity/fictional-evidence.html" aria-describedby="jev-transfer-steps">Get the offline inspector <span aria-hidden="true">↗</span></a>
+              <a id="jev-transfer-guide" class="walkthrough" href="https://github.com/blakestone-x/jev-mcp/blob/8287d2e700287c174993d4009651e323ce591a31/examples/transfer-continuity/README.md">Read the transfer walkthrough <span aria-hidden="true">↗</span></a>
+            </div>
+            <p id="jev-transfer-steps">Choose <strong>Download raw file</strong> on GitHub. Open the saved HTML and compare the two receipts. The walkthrough uses scripted replies and doesn’t measure live model accuracy.</p>
+          </details>
         </div>
       </li>
       <li><a id="code-prebrief" href="https://github.com/blakestone-x/prebrief">
